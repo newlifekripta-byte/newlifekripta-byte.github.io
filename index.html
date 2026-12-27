@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#090d14" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'self'; form-action 'none'; object-src 'none';" />
+  <title>RouterFix — Прошивка и настройка роутеров OpenWrt в Шатуре и удалённо</title>
+  <meta name="description" content="Прошивка и настройка Wi-Fi роутеров OpenWrt, Keenetic, Cudy, MikroTik в Шатуре (МО) и удалённо по всей России. Раздельная маршрутизация трафика для всех устройств дома." />
+  <meta name="keywords" content="прошивка роутера Шатура, настройка OpenWrt, настройка роутера удалённо, маршрутизация трафика, Cudy, Keenetic, Mercusys MR80X" />
+  <meta property="og:title" content="RouterFix — Прошивка и настройка роутеров OpenWrt (Шатура и удалённо)" />
+  <meta property="og:description" content="Один раз на роутере — работает на смартфонах, ПК и Smart TV. Удалённо (дешевле) или с выездом." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23090d14'/%3E%3Cpath d='M8 20h16a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2Z' fill='none' stroke='%2310b981' stroke-width='2'/%3E%3Cpath d='M11 20v-7M21 20v-5M16 14a4 4 0 0 1 4-4M16 10a8 8 0 0 1 8 0' fill='none' stroke='%2338bdf8' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='10.5' cy='23' r='1.2' fill='%2310b981'/%3E%3Ccircle cx='14.5' cy='23' r='1.2' fill='%2310b981'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="RouterFix — на главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+            <rect x="4" y="19" width="24" height="8" rx="2.5" stroke="currentColor" stroke-width="2" />
+            <path d="M10 19V11M22 19V9" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <path d="M13 13.5a4.5 4.5 0 0 1 6 0" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" />
+            <path d="M10.5 10a8 8 0 0 1 11 0" stroke="#10b981" stroke-width="2" stroke-linecap="round" />
+            <circle cx="9.5" cy="23" r="1.4" fill="#10b981" />
+            <circle cx="14" cy="23" r="1.4" fill="#38bdf8" />
+          </svg>
+        </span>
+        <span class="brand-name">Router<span>Fix</span></span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#benefits">Преимущества</a>
+        <a href="#pricing">Цены</a>
+        <a href="#models">Модели</a>
+        <a href="#remote">Удалённо</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="#order">Сформировать заявку</a>
+        <button class="menu-toggle" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mobile-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#benefits">Преимущества</a>
+        <a href="#pricing">Цены</a>
+        <a href="#models">Модели роутеров</a>
+        <a href="#remote">Как проходит удалённо</a>
+        <a href="#faq">Частые вопросы</a>
+        <a class="btn btn-primary" href="#order">Сформировать заявку</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span class="eyebrow-text">OpenWrt • Маршрутизация • Wi-Fi</span>
+          </div>
+
+          <h1>Один раз на роутере — работает на всех устройствах дома</h1>
+
+          <p class="hero-lead">
+            Прошиваю и настраиваю домашние роутеры под ваши задачи. Единая настройка сети прямо на роутере — без ручной возни на смартфонах, компьютерах и Smart&nbsp;TV.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="#pricing">Подобрать тариф</a>
+            <a class="btn btn-secondary btn-lg" href="#models">Проверить свой роутер</a>
+          </div>
+
+          <ul class="hero-pills" aria-label="Ключевые особенности">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 5.5L8.2 13.8 4 9.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Удалённо дешевле и быстрее
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 5.5L8.2 13.8 4 9.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Выезд по запросу
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 5.5L8.2 13.8 4 9.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Резервная копия настроек
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-media">
+          <figure class="device-card">
+            <img
+              src="assets/router-hero.jpg"
+              alt="Настроенный Wi-Fi роутер Cudy с прошивкой OpenWrt"
+              width="1190"
+              height="1600"
+              fetchpriority="high"
+            />
+            <figcaption class="device-overlay">
+              <div class="status-chip">
+                <span class="status-icon" aria-hidden="true">●</span>
+                <span>Живой пример установки — <strong>Cudy / OpenWrt</strong></span>
+              </div>
+              <div class="metric-row">
+                <div>
+                  <span class="metric-value">30–60 мин</span>
+                  <span class="metric-label">среднее время</span>
+                </div>
+                <div>
+                  <span class="metric-value">Все экраны</span>
+                  <span class="metric-label">ТВ, ПК, телефоны</span>
+                </div>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="section" id="benefits">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Почему это удобно</span>
+          <h2>Домашняя сеть, которая не мешает жить</h2>
+          <p>Вся логика маршрутизации переносится на роутер — вы просто подключаетесь к обычному Wi-Fi.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+            </div>
+            <h3>Никаких программ на устройствах</h3>
+            <p>Smart&nbsp;TV, приставки, консоли, ноутбуки и телефоны начинают работать сразу после подключения к домашнему Wi-Fi.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon card-icon-cyan" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/><path d="M4 6h6M4 18h6"/></svg>
+            </div>
+            <h3>Раздельная маршрутизация</h3>
+            <p>Местные сайты и банки идут напрямую на полной скорости провайдера, а нужные зарубежные сервисы — по выделенному маршруту.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></svg>
+            </div>
+            <h3>Экономия мобильного трафика</h3>
+            <p>Нагрузка уходит на домашний проводной интернет (Wi-Fi) — меньше расход гигабайт и лимитов сотовых операторов на телефоне.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon card-icon-cyan" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <h3>Резервная копия и проверка</h3>
+            <p>Перед передачей проверяем соединение, отсутствие утечек DNS и сохраняем файл настроек, чтобы роутер легко восстанавливался.</p>
+          </article>
+        </div>
+
+        <!-- Proof gallery -->
+        <div class="proof-strip">
+          <div class="proof-intro">
+            <h3>Пример результата проверки</h3>
+            <p>Скриншоты реальной проверки маршрутизации после настройки (личные адреса и данные сервера скрыты). Нажмите, чтобы увеличить.</p>
+          </div>
+          <div class="proof-grid">
+            <button class="proof-card" type="button" data-lightbox="assets/proof-2ip.png" data-caption="Проверка региона и статуса соединения после настройки (личные данные скрыты)">
+              <div class="proof-thumb proof-thumb-light">
+                <img src="assets/proof-2ip.png" alt="" width="1482" height="536" loading="lazy" />
+              </div>
+              <span class="proof-meta">
+                <span>Проверка региона и соединения</span>
+                <span class="proof-zoom">Увеличить</span>
+              </span>
+            </button>
+
+            <button class="proof-card" type="button" data-lightbox="assets/proof-ipleak.png" data-caption="Проверка DNS и WebRTC на корректную работу маршрутов (личные данные скрыты)">
+              <div class="proof-thumb proof-thumb-light">
+                <img src="assets/proof-ipleak.png" alt="" width="1788" height="891" loading="lazy" />
+              </div>
+              <span class="proof-meta">
+                <span>Проверка DNS и WebRTC</span>
+                <span class="proof-zoom">Увеличить</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section section-alt" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Стоимость</span>
+          <h2>Понятные форматы без сюрпризов</h2>
+          <p>Удалённая настройка стоит дешевле — вы не оплачиваете выезд и время в дороге. Цены предварительные и уточняются по модели роутера.</p>
+        </div>
+
+        <div class="mode-switch-wrap">
+          <div class="mode-switch" role="group" aria-label="Выберите формат работы">
+            <button type="button" class="mode-btn is-active" data-mode="remote" aria-pressed="true">
+              Удалённо
+              <span class="save-badge">Выгоднее</span>
+            </button>
+            <button type="button" class="mode-btn" data-mode="visit" aria-pressed="false">
+              С выездом
+              <span class="city-note" id="city-note-label">Шатура и рядом</span>
+            </button>
+          </div>
+          <p class="mode-hint" id="mode-hint">Подключение через RustDesk или AnyDesk. Нужен ПК/ноутбук, подключённый к роутеру по кабелю.</p>
+        </div>
+
+        <div class="pricing-grid" id="pricing-grid">
+          <!-- Filled by app.js from SITE_CONFIG -->
+        </div>
+        <noscript>
+          <p class="pricing-footnote">Для отображения актуального прайса и интерактивного списка моделей включите JavaScript.</p>
+        </noscript>
+
+        <p class="pricing-footnote">
+          * Проверка совместимости модели и короткая консультация — <strong>бесплатно</strong> при заказе любой услуги. Отдельный подбор нового роутера под ваш бюджет — <span id="consult-price">от 500 ₽</span>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Router Compatibility Checker -->
+    <section class="section" id="models">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Совместимость</span>
+          <h2>Подойдёт ли ваш роутер?</h2>
+          <p>Введите бренд или модель — покажу ориентировочный статус поддержки OpenWrt. Не нашли свою? Всё равно напишите, проверю по ревизии.</p>
+        </div>
+
+        <div class="checker-toolbar">
+          <div class="search-field">
+            <label for="model-search" class="sr-only">Поиск модели роутера</label>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input id="model-search" type="search" placeholder="Например: Cudy, MR80X, Xiaomi, Keenetic…" autocomplete="off" />
+          </div>
+
+          <div class="chip-row" role="group" aria-label="Фильтр по производителю">
+            <button type="button" class="chip is-active" data-brand="all" aria-pressed="true">Все</button>
+            <button type="button" class="chip" data-brand="Cudy" aria-pressed="false">Cudy</button>
+            <button type="button" class="chip" data-brand="Mercusys" aria-pressed="false">Mercusys</button>
+            <button type="button" class="chip" data-brand="Xiaomi" aria-pressed="false">Xiaomi</button>
+            <button type="button" class="chip" data-brand="GL.iNet" aria-pressed="false">GL.iNet</button>
+            <button type="button" class="chip" data-brand="Keenetic" aria-pressed="false">Keenetic</button>
+            <button type="button" class="chip" data-brand="MikroTik" aria-pressed="false">MikroTik</button>
+            <button type="button" class="chip" data-brand="TP-Link" aria-pressed="false">TP-Link</button>
+            <button type="button" class="chip" data-brand="ASUS" aria-pressed="false">ASUS</button>
+          </div>
+          <p class="models-legend">
+            <strong>✓ Подходит</strong> — ставится OpenWrt ·
+            <strong>! Проверим ревизию</strong> — зависит от версии железа ·
+            <strong>◆ Своя система</strong> — маршрутизация настраивается без перепрошивки (KeeneticOS, RouterOS, заводской OpenWrt)
+          </p>
+        </div>
+
+        <p class="models-status sr-only" id="models-status" role="status" aria-live="polite"></p>
+        <div class="models-grid" id="models-grid"></div>
+
+        <div class="models-empty" id="models-empty" hidden>
+          <p>Точного совпадения в списке нет — пришлите фото наклейки снизу роутера (модель и <code>Ver.</code>), проверю вручную.</p>
+          <button type="button" class="btn btn-secondary btn-sm" id="use-search-model">Подставить запрос в заявку</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- How remote works -->
+    <section class="section section-alt" id="remote">
+      <div class="container remote-grid">
+        <div>
+          <div class="section-head section-head-left">
+            <span class="section-tag">Без выезда</span>
+            <h2>Как проходит удалённая настройка</h2>
+            <p>Вы видите каждое действие на своём экране. После проверки просто закрываете программу — доступ сразу пропадает.</p>
+          </div>
+
+          <ol class="steps-list">
+            <li>
+              <span class="step-num" aria-hidden="true">01</span>
+              <div>
+                <h3>Проверяем модель и ревизию</h3>
+                <p>Вы присылаете название роутера (фото наклейки снизу). Я подтверждаю, подходит ли железо и называю точную цену.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num" aria-hidden="true">02</span>
+              <div>
+                <h3>Подключаетесь по кабелю</h3>
+                <p>Ноутбук или ПК соединяется с роутером обычным сетевым кабелем (LAN) — чтобы связь не оборвалась при перезагрузке.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num" aria-hidden="true">03</span>
+              <div>
+                <h3>Настраиваю через RustDesk / AnyDesk</h3>
+                <p>Ставлю OpenWrt (если нужно), прописываю маршрутизацию, DNS и проверяю работу на вашем компьютере и телефоне.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num" aria-hidden="true">04</span>
+              <div>
+                <h3>Резервная копия и проверка</h3>
+                <p>Передаю файл настроек и коротко объясняю, как пользоваться. Можно сменить пароль и закрыть удалённый доступ.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <aside class="checklist-card" aria-labelledby="checklist-heading">
+          <div class="checklist-top">
+            <div>
+              <h3 id="checklist-heading">Чек-лист перед подключением</h3>
+              <p>Отметьте пункты, чтобы подготовиться за 5 минут.</p>
+            </div>
+            <span class="progress-label" id="checklist-progress">0 / 4</span>
+          </div>
+
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+
+          <fieldset class="checklist-fieldset">
+            <legend class="sr-only">Пункты подготовки к удалённой настройке</legend>
+            <div class="checklist-items">
+              <label for="chk-pc">
+                <input id="chk-pc" type="checkbox" data-check />
+                <span>Есть ПК или ноутбук на Windows / macOS / Linux</span>
+              </label>
+              <label for="chk-cable">
+                <input id="chk-cable" type="checkbox" data-check />
+                <span>Есть LAN-кабель для подключения к роутеру</span>
+              </label>
+              <label for="chk-app">
+                <input id="chk-app" type="checkbox" data-check />
+                <span>Установлен RustDesk или AnyDesk</span>
+              </label>
+              <label for="chk-access">
+                <input id="chk-access" type="checkbox" data-check />
+                <span>Могу подойти к роутеру (перезагрузить / нажать Reset)</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="checklist-status" id="checklist-status" aria-live="polite">
+            Если чего-то нет — не страшно, подскажу или обсудим выезд.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container faq-wrap">
+        <div class="section-head">
+          <span class="section-tag">Вопросы</span>
+          <h2>Часто спрашивают</h2>
+          <p>Короткие ответы на самые частые вопросы до начала работы.</p>
+        </div>
+
+        <div class="accordion">
+          <details open>
+            <summary>Безопасно ли настраивать роутер удалённо?</summary>
+            <div class="faq-body">
+              <p>Да, если делать это через кабель и на совместимой модели. Вы смотрите за всем на своём экране, а после окончания просто закрываете RustDesk или AnyDesk — повторный доступ без вашего разрешения невозможен.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Что значит «полная настройка под ключ»?</summary>
+            <div class="faq-body">
+              <p>Это готовый результат без вашей ручной возни: прошивка (если требуется), настройка Wi-Fi, DNS и раздельной маршрутизации, совместная проверка на телефоне/ПК/Smart&nbsp;TV и сохранение резервной копии.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Не сломаются ли российские сайты, банки и Госуслуги?</summary>
+            <div class="faq-body">
+              <p>Нет. При раздельной маршрутизации местные сервисы работают напрямую через вашего обычного провайдера — с нормальной скоростью и без лишних проверок безопасности.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Если роутер не подходит для OpenWrt — что делать?</summary>
+            <div class="faq-body">
+              <p>Честно скажу об этом до оплаты. Предложу рабочий вариант на вашем текущем железе (если он есть) или подберу недорогой и стабильный роутер с хорошей поддержкой.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Входит ли в стоимость оплата сторонних серверов и подписок?</summary>
+            <div class="faq-body">
+              <p>Нет — вы платите именно за работу по прошивке и настройке вашего оборудования. Конфигурация настраивается на ваши данные или выбранный вами сервис; я подскажу, что потребуется.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Что делать, если я сброшу роутер или пропадут настройки?</summary>
+            <div class="faq-body">
+              <p>По окончании вы получаете резервную копию конфигурации. В течение 7 дней после настройки помогу оперативно всё восстановить и отвечу на вопросы.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Order Builder -->
+    <section class="section section-alt" id="order">
+      <div class="container order-grid">
+        <div>
+          <div class="section-head section-head-left">
+            <span class="section-tag">Заявка</span>
+            <h2>Сформировать сообщение для заказа</h2>
+            <p>Выберите формат и модель — сайт соберёт аккуратный текст. Скопируйте его и отправьте в переписке.</p>
+          </div>
+
+          <form class="order-form" id="order-form" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="order-mode">Формат работы</label>
+                <select id="order-mode">
+                  <option value="Удалённо">Удалённо (выгоднее)</option>
+                  <option value="С выездом">С выездом</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="order-tier">Услуга</label>
+                <select id="order-tier"></select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="order-model">Модель роутера и ревизия (если знаете)</label>
+              <input id="order-model" type="text" placeholder="Например: Cudy WR3000 v1 или Mercusys MR80X v2" />
+            </div>
+
+            <div class="field">
+              <label for="order-note">Комментарий (по желанию)</label>
+              <textarea id="order-note" rows="3" placeholder="Например: нужно настроить для Smart TV и двух телефонов, есть ноутбук с кабелем"></textarea>
+            </div>
+          </form>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-head">
+            <span class="preview-title">Готовый текст сообщения</span>
+            <span class="preview-price" id="preview-price">от 2 500 ₽</span>
+          </div>
+
+          <pre class="preview-box" id="message-preview"></pre>
+
+          <div class="preview-actions">
+            <button type="button" class="btn btn-primary" id="copy-message-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Скопировать текст</span>
+            </button>
+          </div>
+
+          <div class="contact-links" id="contact-links" hidden></div>
+          <p class="preview-note" id="contact-hint">Скопируйте сообщение и отправьте его в чат, где мы общаемся — быстро проверю модель и назову точную стоимость.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">Router<span>Fix</span></span>
+        <p>Настройка и прошивка вашего сетевого оборудования. © <span id="year">2026</span></p>
+      </div>
+      <div class="footer-links">
+        <a href="#pricing">Цены</a>
+        <a href="#models">Модели</a>
+        <a href="#remote">Удалённо</a>
+        <a href="#top">Наверх ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox dialog -->
+  <dialog class="lightbox" id="lightbox" closedby="any" aria-label="Просмотр скриншота" aria-describedby="lightbox-caption">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <p id="lightbox-caption"></p>
+        <button class="lightbox-close" type="button" aria-label="Закрыть просмотр">×</button>
+      </div>
+      <img id="lightbox-img" alt="" />
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

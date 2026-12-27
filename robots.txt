@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# После публикации замените адрес на ваш реальный домен GitHub Pages / Cloudflare Pages
+Sitemap: https://newlifekripta-byte.github.io/routerfix/sitemap.xml
