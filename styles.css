@@ -468,6 +468,58 @@ code {
   font-size: 1.02rem;
 }
 
+/* Geography cards */
+.geo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.geo-card {
+  padding: 24px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.geo-card.is-highlight {
+  border-color: var(--cyan);
+  background: linear-gradient(160deg, rgba(56, 189, 248, 0.16), var(--surface) 58%);
+  box-shadow: 0 18px 40px rgba(56, 189, 248, 0.12);
+}
+
+.geo-pill {
+  display: inline-flex;
+  width: fit-content;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: rgba(16, 185, 129, 0.14);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.geo-pill-bright {
+  background: rgba(56, 189, 248, 0.22);
+  color: #e0f2fe;
+  border-color: var(--cyan);
+}
+
+.geo-card h3 {
+  margin: 0;
+  font-size: 1.16rem;
+}
+
+.geo-card p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
 /* Bento Benefits */
 .bento-grid {
   display: grid;
@@ -1458,8 +1510,13 @@ code {
     width: 100%;
   }
 
-  .bento-grid {
+  .bento-grid,
+  .geo-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .geo-card.is-highlight {
+    grid-column: 1 / -1;
   }
 
   .pricing-grid {
@@ -1492,6 +1549,7 @@ code {
   }
 
   .bento-grid,
+  .geo-grid,
   .proof-grid,
   .pricing-grid,
   .models-grid,
