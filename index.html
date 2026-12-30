@@ -101,18 +101,64 @@
         </div>
 
         <div class="hero-media">
-          <figure class="device-card">
-            <img
-              src="assets/router-hero.jpg"
-              alt="Настроенный Wi-Fi роутер Cudy с прошивкой OpenWrt"
-              width="1190"
-              height="1600"
-              fetchpriority="high"
-            />
+          <figure class="device-card hero-carousel" id="hero-carousel" aria-roledescription="carousel" aria-label="Примеры и фото RouterFix" tabindex="0">
+            <div class="carousel-stage">
+              <img
+                class="carousel-slide is-active"
+                data-caption="Быстрый Wi-Fi по всей квартире — один раз на роутере"
+                data-pos="right"
+                src="assets/hero-slide-1-shelf.jpg"
+                alt="Девушка с ноутбуком рядом с настроенным белым Wi-Fi роутером на полке"
+                width="1248"
+                height="832"
+                fetchpriority="high"
+              />
+              <img
+                class="carousel-slide"
+                data-caption="Живой пример установки — Cudy / OpenWrt"
+                data-pos="center"
+                src="assets/router-hero.jpg"
+                alt="Настроенный Wi-Fi роутер Cudy с прошивкой OpenWrt"
+                width="1190"
+                height="1600"
+                loading="lazy"
+              />
+              <img
+                class="carousel-slide"
+                data-caption="Один роутер — ТВ, ноутбук и телефоны сразу"
+                data-pos="center"
+                src="assets/hero-slide-3-studio.jpg"
+                alt="Белый роутер со светящимися волнами сигнала к телевизору, ноутбуку и смартфону"
+                width="1280"
+                height="720"
+                loading="lazy"
+              />
+              <img
+                class="carousel-slide"
+                data-caption="Стабильный сигнал для всех устройств дома"
+                data-pos="center"
+                src="assets/hero-slide-4-sofa.jpg"
+                alt="Девушка на диване со смартфоном рядом с роутером и волнами Wi-Fi"
+                width="1280"
+                height="720"
+                loading="lazy"
+              />
+
+              <button class="carousel-btn carousel-prev" type="button" aria-label="Предыдущее фото">‹</button>
+              <button class="carousel-btn carousel-next" type="button" aria-label="Следующее фото">›</button>
+
+              <div class="carousel-dots" role="group" aria-label="Выбор фото">
+                <button class="carousel-dot is-active" type="button" data-slide="0" aria-label="Фото 1" aria-current="true"></button>
+                <button class="carousel-dot" type="button" data-slide="1" aria-label="Фото 2" aria-current="false"></button>
+                <button class="carousel-dot" type="button" data-slide="2" aria-label="Фото 3" aria-current="false"></button>
+                <button class="carousel-dot" type="button" data-slide="3" aria-label="Фото 4" aria-current="false"></button>
+              </div>
+            </div>
+
             <figcaption class="device-overlay">
               <div class="status-chip">
                 <span class="status-icon" aria-hidden="true">●</span>
-                <span>Живой пример установки — <strong>Cudy / OpenWrt</strong></span>
+                <span id="carousel-caption">Быстрый Wi-Fi по всей квартире — один раз на роутере</span>
               </div>
               <div class="metric-row">
                 <div>

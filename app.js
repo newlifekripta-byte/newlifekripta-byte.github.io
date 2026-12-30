@@ -697,6 +697,55 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
   });
 }
 
+// Hero photo carousel
+(function initHeroCarousel() {
+  const root = document.getElementById("hero-carousel");
+  if (!root) return;
+  const slides = Array.from(root.querySelectorAll(".carousel-slide"));
+  const dots = Array.from(root.querySelectorAll(".carousel-dot"));
+  const prevBtn = root.querySelector(".carousel-prev");
+  const nextBtn = root.querySelector(".carousel-next");
+  const captionEl = document.getElementById("carousel-caption");
+  let index = 0;
+
+  function showSlide(nextIndex) {
+    index = (nextIndex + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle("is-active", i === index));
+    dots.forEach((d, i) => {
+      const active = i === index;
+      d.classList.toggle("is-active", active);
+      d.setAttribute("aria-current", String(active));
+    });
+    if (captionEl) captionEl.textContent = slides[index].dataset.caption || "";
+  }
+
+  prevBtn.addEventListener("click", () => showSlide(index - 1));
+  nextBtn.addEventListener("click", () => showSlide(index + 1));
+  dots.forEach((d) => {
+    d.addEventListener("click", () => showSlide(Number(d.dataset.slide)));
+  });
+
+  root.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") showSlide(index - 1);
+    if (event.key === "ArrowRight") showSlide(index + 1);
+  });
+
+  // Swipe support for phones
+  let startX = null;
+  const stage = root.querySelector(".carousel-stage");
+  if (stage) {
+    stage.addEventListener("touchstart", (e) => {
+      if (e.touches.length === 1) startX = e.touches[0].clientX;
+    }, { passive: true });
+    stage.addEventListener("touchend", (e) => {
+      if (startX === null || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      startX = null;
+      if (Math.abs(dx) > 40) showSlide(dx < 0 ? index + 1 : index - 1);
+    }, { passive: true });
+  }
+})();
+
 document.getElementById("year").textContent = String(new Date().getFullYear());
 
 populateOrderTiers();
